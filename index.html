@@ -19,6 +19,11 @@
       --ease: cubic-bezier(.22,1,.36,1);
     }
     * { box-sizing: border-box; }
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      overscroll-behavior-y: none;
+    }
     body {
       margin: 0;
       background: var(--white);
@@ -33,6 +38,8 @@
       place-items: center;
       padding: 48px clamp(24px, 6vw, 100px);
       text-align: center;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
     }
     h1 {
       width: 100%;
@@ -112,6 +119,7 @@
       .accent { margin-top: .18em; }
     }
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       .word, .word-inner { animation: none; }
       .story.pending .word, .story.pending .word-inner { opacity: 1; }
     }
@@ -141,7 +149,7 @@
             observer.unobserve(entry.target);
           }
         }
-      }, { threshold: 0.35 });
+      }, { threshold: 0.72 });
       document.querySelectorAll('.story').forEach(section => {
         section.classList.add('pending');
         observer.observe(section);
