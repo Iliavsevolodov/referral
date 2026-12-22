@@ -31,6 +31,42 @@
       font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+    .grid-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      --cell: clamp(32px, 5vw, 56px);
+      -webkit-mask-image: radial-gradient(ellipse at center, transparent 4%, rgba(0,0,0,.4) 39%, #000 90%);
+      mask-image: radial-gradient(ellipse at center, transparent 4%, rgba(0,0,0,.4) 39%, #000 90%);
+    }
+    .grid-background::before, .grid-background::after {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--cell));
+      background-image:
+        linear-gradient(to right, rgba(129,133,143,.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(129,133,143,.15) 1px, transparent 1px);
+      background-size: var(--cell) var(--cell);
+      animation: grid-drift 12s linear infinite;
+    }
+    .grid-background::after {
+      background-image:
+        linear-gradient(to right, rgba(189,157,107,.36) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(189,157,107,.36) 1px, transparent 1px);
+      -webkit-mask-image: radial-gradient(ellipse at 30% 30%, #000, transparent 52%);
+      mask-image: radial-gradient(ellipse at 30% 30%, #000, transparent 52%);
+      animation: grid-drift 12s linear infinite, grid-glow 8s ease-in-out infinite alternate;
+    }
+    @keyframes grid-drift {
+      to { transform: translate3d(var(--cell), var(--cell), 0); }
+    }
+    @keyframes grid-glow {
+      from { opacity: .15; -webkit-mask-position: 0 0; mask-position: 0 0; }
+      to { opacity: .85; -webkit-mask-position: 8vw 6vh; mask-position: 8vw 6vh; }
+    }
+    main { position: relative; z-index: 1; }
     .hero {
       min-height: 100vh;
       min-height: 100dvh;
@@ -120,12 +156,14 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .grid-background::before, .grid-background::after { animation: none; }
       .word, .word-inner { animation: none; }
       .story.pending .word, .story.pending .word-inner { opacity: 1; }
     }
   </style>
 </head>
 <body>
+  <div class="grid-background" aria-hidden="true"></div>
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title" aria-label="Простая, но гениальная идея, которая может изменить жизнь">
