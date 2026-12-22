@@ -225,18 +225,6 @@
       stroke-width: 1.6;
       stroke-linecap: round;
       stroke-linejoin: round;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: icon-orbit 6s linear infinite;
-      animation-delay: var(--orbit-phase, 0s);
-    }
-    @keyframes icon-orbit {
-      from { transform: rotate(0deg) translateX(2.2px) rotate(0deg); }
-      to { transform: rotate(360deg) translateX(2.2px) rotate(-360deg); }
-    }
-    .story.pending .cycle-icon { animation: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .cycle-icon { animation: none; }
     }
     .cycle-label { font-family: Manrope, sans-serif; font-size: 13px; font-weight: 700; fill: var(--graphite); text-anchor: middle; }
     .cycle-number { font-family: Manrope, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .12em; fill: var(--gray); text-anchor: middle; }
@@ -324,28 +312,26 @@
       .hero-underline path { animation: none; }
     }
 
-    /* The entire cycle gently moves around its center. */
+    /* Continuous, calm rotation around the diagram center. */
     .cycle-ring {
       transform-box: view-box;
-      transform-origin: 180px 170px;
-      animation: cycle-ring-sway 12s ease-in-out 3.3s infinite both;
+      transform-origin: 50% 50%;
+      animation: cycle-ring-rotate 36s linear 3.3s infinite both;
     }
     .cycle-upright {
       transform-box: fill-box;
       transform-origin: center;
-      animation: cycle-upright-sway 12s ease-in-out 3.3s infinite both;
+      animation: cycle-upright-rotate 36s linear 3.3s infinite both;
     }
-    @keyframes cycle-ring-sway {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      25% { transform: translate(3px, -2px) rotate(3deg); }
-      50% { transform: translate(0, -4px) rotate(0deg); }
-      75% { transform: translate(-3px, -2px) rotate(-3deg); }
+    @keyframes cycle-ring-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
-    @keyframes cycle-upright-sway {
-      0%, 50%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-3deg); }
-      75% { transform: rotate(3deg); }
+    @keyframes cycle-upright-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
     }
+    .cycle-halo { animation: none; opacity: 0; }
     .story.pending :is(.cycle-ring,.cycle-upright) { animation: none; }
     @media (prefers-reduced-motion: reduce) {
       .cycle-ring, .cycle-upright { animation: none; }
@@ -372,14 +358,14 @@
     <section class="hero story cycle-screen" aria-labelledby="story-03-title">
       <div class="cycle-layout">
         <h2 class="story-title cycle-title" id="story-03-title" aria-label="Мы живём по одной и той же модели."><span class="line" aria-hidden="true"><span class="word" style="--i:0"><span class="word-inner">Мы</span></span> <span class="word" style="--i:1"><span class="word-inner">живём</span></span> <span class="word" style="--i:2"><span class="word-inner">по</span></span> <span class="word" style="--i:3"><span class="word-inner">одной</span></span> <span class="word" style="--i:4"><span class="word-inner">и</span></span> <span class="word" style="--i:5"><span class="word-inner">той</span></span> <span class="word" style="--i:6"><span class="word-inner">же</span></span> <span class="word" style="--i:7"><span class="word-inner">модели.</span></span></span></h2>
-        <svg class="cycle-diagram" viewBox="0 0 360 334" role="img" aria-labelledby="cycle-svg-title">
+        <svg class="cycle-diagram" viewBox="-20 -30 400 400" role="img" aria-labelledby="cycle-svg-title">
           <title id="cycle-svg-title">Работаем, зарабатываем, тратим — и снова работаем</title>
           <g class="cycle-ring"><path class="cycle-edge" d="M230 80 Q300 102 302 183" pathLength="1" style="--delay:1.02s"/><path class="cycle-tip" d="M296 175 L302 184 L308 175" style="--delay:1.59s"/><path class="cycle-flow" d="M230 80 Q300 102 302 183" pathLength="1" style="--pulse:3.95s"/>
           <path class="cycle-edge" d="M263 281 Q180 330 97 281" pathLength="1" style="--delay:1.72s"/><path class="cycle-tip" d="M106 281 L96 280 L101 289" style="--delay:2.29s"/><path class="cycle-flow" d="M263 281 Q180 330 97 281" pathLength="1" style="--pulse:5.55s"/>
           <path class="cycle-edge" d="M58 183 Q60 102 130 80" pathLength="1" style="--delay:2.42s"/><path class="cycle-tip" d="M122 77 L131 80 L125 88" style="--delay:2.99s"/><path class="cycle-flow" d="M58 183 Q60 102 130 80" pathLength="1" style="--pulse:7.15s"/>
-          <g transform="translate(180 65)"><g class="cycle-upright"><g class="cycle-node" style="--delay:.55s;--pulse:3.75s"><circle class="cycle-halo" r="53"/><circle class="cycle-disc" r="53"/><g class="cycle-icon" aria-hidden="true" style="--orbit-phase:0s"><use href="#icon-briefcase-business" x="-16" y="-33" width="32" height="32"/></g><text class="cycle-label" y="13">Работаем</text><text class="cycle-number" y="31">01</text></g></g></g>
-          <g transform="translate(298 240)"><g class="cycle-upright"><g class="cycle-node" style="--delay:1.25s;--pulse:5.35s"><circle class="cycle-halo" r="53"/><circle class="cycle-disc" r="53"/><g class="cycle-icon" aria-hidden="true" style="--orbit-phase:-2s"><use href="#icon-wallet" x="-16" y="-33" width="32" height="32"/></g><text class="cycle-label" y="13">Зарабатываем</text><text class="cycle-number" y="31">02</text></g></g></g>
-          <g transform="translate(62 240)"><g class="cycle-upright"><g class="cycle-node" style="--delay:1.95s;--pulse:6.95s"><circle class="cycle-halo" r="53"/><circle class="cycle-disc" r="53"/><g class="cycle-icon" aria-hidden="true" style="--orbit-phase:-4s"><use href="#icon-shopping-bag" x="-16" y="-33" width="32" height="32"/></g><text class="cycle-label" y="13">Тратим</text><text class="cycle-number" y="31">03</text></g></g></g>
+          <g transform="translate(180 65)"><g class="cycle-upright"><g class="cycle-node" style="--delay:.55s;--pulse:3.75s"><circle class="cycle-halo" r="53"/><circle class="cycle-disc" r="53"/><g class="cycle-icon" aria-hidden="true"><use href="#icon-briefcase-business" x="-16" y="-33" width="32" height="32"/></g><text class="cycle-label" y="13">Работаем</text><text class="cycle-number" y="31">01</text></g></g></g>
+          <g transform="translate(298 240)"><g class="cycle-upright"><g class="cycle-node" style="--delay:1.25s;--pulse:5.35s"><circle class="cycle-halo" r="53"/><circle class="cycle-disc" r="53"/><g class="cycle-icon" aria-hidden="true"><use href="#icon-wallet" x="-16" y="-33" width="32" height="32"/></g><text class="cycle-label" y="13">Зарабатываем</text><text class="cycle-number" y="31">02</text></g></g></g>
+          <g transform="translate(62 240)"><g class="cycle-upright"><g class="cycle-node" style="--delay:1.95s;--pulse:6.95s"><circle class="cycle-halo" r="53"/><circle class="cycle-disc" r="53"/><g class="cycle-icon" aria-hidden="true"><use href="#icon-shopping-bag" x="-16" y="-33" width="32" height="32"/></g><text class="cycle-label" y="13">Тратим</text><text class="cycle-number" y="31">03</text></g></g></g>
           </g>
           <g class="cycle-center"><text x="180" y="161">И так</text><text x="180" y="188">по кругу</text></g>
         </svg>
