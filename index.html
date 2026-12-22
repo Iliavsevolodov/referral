@@ -85,12 +85,35 @@
       55% { opacity: 1; filter: blur(2px); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(1); filter: blur(0); }
     }
+    .story-title {
+      max-width: 1000px;
+      margin: 0;
+      font-size: clamp(1.9rem, 4.65vw, 4.6rem);
+      line-height: 1.16;
+      letter-spacing: -.045em;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+    .story-title .accent { margin-top: .24em; }
+    .story-title .word, .story-title .word-inner {
+      animation-duration: .95s;
+      animation-delay: calc(.10s + var(--i) * .085s);
+    }
+    .story-title .accent .word, .story-title .accent .word-inner {
+      animation-duration: 1.15s;
+      animation-delay: calc(1.65s + var(--i) * .19s);
+    }
+    .story.pending .word, .story.pending .word-inner {
+      animation: none;
+      opacity: 0;
+    }
     @media (max-width: 480px) {
       h1 { font-size: clamp(2rem, 8.6vw, 2.65rem); }
       .accent { margin-top: .18em; }
     }
     @media (prefers-reduced-motion: reduce) {
       .word, .word-inner { animation: none; }
+      .story.pending .word, .story.pending .word-inner { opacity: 1; }
     }
   </style>
 </head>
@@ -102,6 +125,28 @@
         <em class="accent" aria-hidden="true"><span class="word" style="--i:0"><span class="word-inner">которая</span></span> <span class="word" style="--i:1"><span class="word-inner">может</span></span> <span class="word" style="--i:2"><span class="word-inner">изменить</span></span> <span class="word" style="--i:3"><span class="word-inner">жизнь</span></span></em>
       </h1>
     </section>
+    <section class="hero story" aria-labelledby="story-02-title">
+      <h2 class="story-title" id="story-02-title" aria-label="В основе идеи, которую я хочу рассказать, лежит то, что каждый из нас делает на протяжении всей своей жизни. Регулярно, каждый месяц.">
+        <span class="line" aria-hidden="true"><span class="word" style="--i:0"><span class="word-inner">В</span></span> <span class="word" style="--i:1"><span class="word-inner">основе</span></span> <span class="word" style="--i:2"><span class="word-inner">идеи,</span></span> <span class="word" style="--i:3"><span class="word-inner">которую</span></span> <span class="word" style="--i:4"><span class="word-inner">я</span></span> <span class="word" style="--i:5"><span class="word-inner">хочу</span></span> <span class="word" style="--i:6"><span class="word-inner">рассказать,</span></span> <span class="word" style="--i:7"><span class="word-inner">лежит</span></span> <span class="word" style="--i:8"><span class="word-inner">то,</span></span> <span class="word" style="--i:9"><span class="word-inner">что</span></span> <span class="word" style="--i:10"><span class="word-inner">каждый</span></span> <span class="word" style="--i:11"><span class="word-inner">из</span></span> <span class="word" style="--i:12"><span class="word-inner">нас</span></span> <span class="word" style="--i:13"><span class="word-inner">делает</span></span> <span class="word" style="--i:14"><span class="word-inner">на</span></span> <span class="word" style="--i:15"><span class="word-inner">протяжении</span></span> <span class="word" style="--i:16"><span class="word-inner">всей</span></span> <span class="word" style="--i:17"><span class="word-inner">своей</span></span> <span class="word" style="--i:18"><span class="word-inner">жизни.</span></span></span>
+        <em class="accent" aria-hidden="true"><span class="word" style="--i:0"><span class="word-inner">Регулярно,</span></span> <span class="word" style="--i:1"><span class="word-inner">каждый</span></span> <span class="word" style="--i:2"><span class="word-inner">месяц.</span></span></em>
+      </h2>
+    </section>
   </main>
+  <script>
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('pending');
+            observer.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.35 });
+      document.querySelectorAll('.story').forEach(section => {
+        section.classList.add('pending');
+        observer.observe(section);
+      });
+    }
+  </script>
 </body>
 </html>
