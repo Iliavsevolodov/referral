@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Реферальный бизнес</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #141414; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    .hero {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      max-width: 1050px;
+      font-size: clamp(2.1rem, 6.4vw, 5.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      font-weight: 750;
+      text-wrap: balance;
+      animation: appear 900ms cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      h1 { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Простая, но гениальная идея, которая может изменить жизнь</h1>
+    </section>
+  </main>
+</body>
+</html>
