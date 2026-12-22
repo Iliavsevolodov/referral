@@ -5,40 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Реферальный бизнес</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --white: #FFFFFF;
+      --graphite: #151B2B;
+      --gold: #BD9D6B;
+      --gray: #81858F;
+      --champagne: #E5D9C8;
+      --soft: #F5F5F5;
+      --ease: cubic-bezier(.22,1,.36,1);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #fff; color: #141414; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--graphite);
+      font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
     .hero {
       min-height: 100vh;
       min-height: 100dvh;
       display: grid;
       place-items: center;
-      padding: 32px 24px;
+      padding: 48px clamp(24px, 6vw, 100px);
       text-align: center;
     }
     h1 {
+      width: 100%;
+      max-width: 1150px;
       margin: 0;
-      max-width: 1050px;
-      font-size: clamp(2.1rem, 6.4vw, 5.5rem);
+      font-size: clamp(2.15rem, 5.9vw, 6rem);
       line-height: 1.08;
-      letter-spacing: -0.045em;
-      font-weight: 750;
+      letter-spacing: -.055em;
+      font-weight: 700;
       text-wrap: balance;
-      animation: appear 900ms cubic-bezier(.2,.8,.2,1) both;
     }
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+    .line, .accent {
+      display: block;
+      animation: reveal 1.25s var(--ease) both;
+    }
+    .accent {
+      margin-top: .11em;
+      color: var(--gold);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.15em;
+      line-height: .98;
+      letter-spacing: -.035em;
+      animation-delay: .22s;
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(28px); filter: blur(9px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: clamp(2rem, 8.6vw, 2.65rem); }
+      .accent { margin-top: .18em; }
     }
     @media (prefers-reduced-motion: reduce) {
-      h1 { animation: none; }
+      .line, .accent { animation: none; }
     }
   </style>
 </head>
 <body>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Простая, но гениальная идея, которая может изменить жизнь</h1>
+      <h1 id="hero-title"><span class="line">Простая, но гениальная идея,</span> <em class="accent">которая может изменить жизнь</em></h1>
     </section>
   </main>
 </body>
