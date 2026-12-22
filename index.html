@@ -46,7 +46,7 @@
     }
     .line, .accent {
       display: block;
-      animation: reveal 1.25s var(--ease) both;
+      text-wrap: balance;
     }
     .accent {
       margin-top: .11em;
@@ -57,25 +57,50 @@
       font-size: 1.15em;
       line-height: .98;
       letter-spacing: -.035em;
-      animation-delay: .22s;
     }
-    @keyframes reveal {
-      from { opacity: 0; transform: translateY(28px); filter: blur(9px); }
-      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    .word {
+      display: inline-block;
+      white-space: nowrap;
+      vertical-align: baseline;
+      clip-path: inset(-20% -15% -22% -15%);
+      animation: word-mask 1.08s var(--ease) both;
+      animation-delay: calc(.18s + var(--i) * .19s);
+    }
+    .word-inner {
+      display: inline-block;
+      transform-origin: 50% 100%;
+      animation: word-rise 1.08s var(--ease) both;
+      animation-delay: calc(.18s + var(--i) * .19s);
+    }
+    .accent .word, .accent .word-inner {
+      animation-duration: 1.32s;
+      animation-delay: calc(1.13s + var(--i) * .21s);
+    }
+    @keyframes word-mask {
+      from { clip-path: inset(100% -15% -22% -15%); }
+      to { clip-path: inset(-20% -15% -22% -15%); }
+    }
+    @keyframes word-rise {
+      0% { opacity: 0; transform: translate3d(0, .85em, 0) rotate(5deg) scale(.96); filter: blur(10px); }
+      55% { opacity: 1; filter: blur(2px); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(1); filter: blur(0); }
     }
     @media (max-width: 480px) {
       h1 { font-size: clamp(2rem, 8.6vw, 2.65rem); }
       .accent { margin-top: .18em; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .line, .accent { animation: none; }
+      .word, .word-inner { animation: none; }
     }
   </style>
 </head>
 <body>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title"><span class="line">Простая, но гениальная идея,</span> <em class="accent">которая может изменить жизнь</em></h1>
+      <h1 id="hero-title" aria-label="Простая, но гениальная идея, которая может изменить жизнь">
+        <span class="line" aria-hidden="true"><span class="word" style="--i:0"><span class="word-inner">Простая,</span></span> <span class="word" style="--i:1"><span class="word-inner">но</span></span> <span class="word" style="--i:2"><span class="word-inner">гениальная</span></span> <span class="word" style="--i:3"><span class="word-inner">идея,</span></span></span>
+        <em class="accent" aria-hidden="true"><span class="word" style="--i:0"><span class="word-inner">которая</span></span> <span class="word" style="--i:1"><span class="word-inner">может</span></span> <span class="word" style="--i:2"><span class="word-inner">изменить</span></span> <span class="word" style="--i:3"><span class="word-inner">жизнь</span></span></em>
+      </h1>
     </section>
   </main>
 </body>
